@@ -164,6 +164,37 @@ class InspectorTests(unittest.TestCase):
         self.assertEqual(report["status"], "ok")
         self.assertEqual(report["selected_project"], "search")
 
+    def test_dated_and_attempt_evidence_does_not_hide_tasks_or_ownership(self):
+        self.project()
+        fields = {"review_2026-11-01": "Still awaiting review",
+                  "review_2026_11_02": "Second observation",
+                  "prior_a1_evidence": "Earlier receipt", "revision4_design": "Design only"}
+        text = ("## Open\n- [ ] Review candidate\n  - id: candidate\n  - state: review\n"
+                "  - worker: {harness: codex, host: local, thread: owner}\n")
+        text += ''.join(f"  - {key}: {json.dumps(value)}\n" for key, value in fields.items())
+        self.tasks(text + "- [ ] Later task\n## Completed\n- [x] Earlier work\n")
+        report = inspector.inspect(self.root)
+        self.assertEqual(report["status"], "ok")
+        self.assertTrue(report["tree"]["counts_complete"])
+        tasks = report["tree"]["tasks"]
+        self.assertEqual([task["state"] for task in tasks], ["review", "queued", "done"])
+        self.assertEqual(tasks[0]["worker"]["thread"], "owner")
+        self.assertEqual({key: tasks[0]["details"][key] for key in fields}, fields)
+
+    def test_duplicate_dated_evidence_and_invalid_bindings_still_fail_closed(self):
+        self.project()
+        for fields in (
+            "  - review_2026-11-01: First\n  - review_2026-11-01: Second\n",
+            "  - prior_a1_evidence: Receipt\n  - worker: {harness: codex, host: local}\n",
+            "  - prior_a1_evidence: Receipt\n  - state: confirmed-devtest\n",
+        ):
+            with self.subTest(fields=fields):
+                self.tasks("## Open\n- [ ] Existing work\n" + fields)
+                report = inspector.inspect(self.root)
+                self.assertEqual(report["status"], "partial")
+                self.assertFalse(report["tree"]["counts_complete"])
+                self.assertEqual(report["tree"]["tasks"], [])
+
     def test_scalar_metadata_keeps_other_lists_in_cli_report(self):
         self.project()
         (self.control / "features.md").write_text("## Open\n- [ ] Valid task\n", encoding="utf-8")
