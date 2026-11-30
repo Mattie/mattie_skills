@@ -30,9 +30,15 @@ material and sources appropriate to the target, then follow promising leads.
 | Existing Lean declarations | Current project and pinned dependencies; [mathlib source](https://github.com/leanprover-community/mathlib4) and [documentation](https://leanprover-community.github.io/mathlib4_docs/); [Loogle](https://loogle.lean-lang.org/) for names and expression patterns; [LeanSearch](https://leansearch.net/) for natural-language queries. Confirm hits against the target revision. |
 | Libraries and ongoing formalizations | [Reservoir](https://reservoir.lean-lang.org/), GitHub code/issues/PRs, [Lean projects and intentions](https://leanprover-community.github.io/lean_projects.html), project blueprints, and [public Lean Zulip archives](https://leanprover-community.github.io/archive/). A listing, intention, or blueprint is a discovery lead; inspect the actual proof source and progress. |
 | Conjecture statements and status | [FormalConjectures](https://github.com/google-deepmind/formal-conjectures), its cited sources, and linked external proofs. Check current status and later solutions; a catalogue entry can contain only a statement or retain a placeholder beside an external proof link. |
+| Open problems and recent proof attempts | Search [Left to Solve](https://lefttosolve.com/) by problem name or catalogue ID. Check the exact variant, the original statement, and any linked proof or PR before relying on the registry's status. |
 | Mathematical literature | [arXiv](https://arxiv.org/), original papers, books, author pages, journal versions, citation trails, [zbMATH Open](https://zbmath.org/), and [MathSciNet](https://mathscinet.ams.org/mathscinet/help/about.html) when accessible. Reviews and indexes identify sources; inspect the original result before relying on its scope. |
 | Topic-specific leads | [Stacks Project](https://stacks.math.columbia.edu/) for algebraic geometry, [DLMF](https://dlmf.nist.gov/) for special functions, [OEIS](https://oeis.org/) for sequences, [MathOverflow](https://mathoverflow.net/) and [Mathematics Stack Exchange](https://math.stackexchange.com/) for terminology, references, and proof ideas. Follow discussion claims to primary evidence. |
 | Proofs in other systems | [Isabelle AFP](https://isa-afp.org/), [Rocq/MathComp](https://math-comp.github.io/), and [Metamath](https://us.metamath.org/) when a formal proof or technique could be ported. Record differences in foundations and library definitions; availability there does not establish Lean compatibility. |
+
+Use the project's documented local search tools when available. Search
+declarations for the pinned Lean version, proof bodies, and relevant project
+notes. Keep private queries offline and confirm useful hits in source. Use
+ordinary repository search when a project-specific tool or index is unavailable.
 
 Use Wolfram MathWorld to find recent references on mathematical results. Open
 a known entry directly or use web search. For example,
@@ -74,9 +80,10 @@ its existing bounds and does not require this additional pass.
 - **Quick:** Search the current project and available pinned libraries with
   the exact term and one synonym or expression pattern. Check the strongest
   local candidate. If it does not settle reuse, run one focused external
-  search. Use MathWorld for that lookup when a mathematical reference is the
-  main lead. Otherwise choose the most relevant theorem index, Reservoir,
-  GitHub, or literature source. Open primary evidence for the strongest hit.
+  search. Use MathWorld for recent references or Left to Solve for conjecture
+  status and proof attempts. For other questions, choose a theorem index,
+  Reservoir, GitHub, or literature source. Open primary evidence for the
+  strongest hit.
   Stop at a credible direct answer or after one refinement. Return one to
   three leads using the entry skill's inline fit format. Quick mode cannot
   establish originality; say when a novelty question needs default or deep
