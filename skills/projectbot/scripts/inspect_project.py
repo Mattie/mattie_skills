@@ -200,7 +200,7 @@ def read_tasks(path, control):
             current = {"text": match[2], "checked": checked, "section": section,
                        "source": str(path), "line": line_number, "metadata": {}}
             items.append(current)
-        elif current and re.match(r"^  - [a-z_]+:", line):
+        elif current and re.match(r"^  - [a-z_][a-z0-9_-]*:", line):
             field = load_yaml(line[4:])
             if not isinstance(field, dict):
                 raise RecordError(f"Malformed item metadata: {path}:{line_number}; expected a key/value mapping")
