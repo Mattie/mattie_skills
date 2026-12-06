@@ -12,10 +12,20 @@ Build a small correspondence table when it clarifies a substantive claim:
 | --- | --- | --- |
 | Domain of objects | Type plus structure fields | Intended examples inhabit it; fields do not already imply the conclusion. |
 | Uniform estimate | Ordered quantifiers | Constants and thresholds depend only on permitted earlier variables. |
-| Endpoint value | Fully specified expression | Signs, branches, normalizations, and coercions agree. |
+| Exact answer or witness | Elaborated definition, application, or binder | Inputs, signs, branches, normalizations, and coercions agree. |
 | Named invariant | Definition and bridge lemmas | Conventions and finiteness assumptions match the paper. |
 
 Look for a weaker substitute: pointwise instead of uniform bounds, one witness instead of all objects, an eventual inequality with the threshold chosen after the tested variable, extra regularity or nondegeneracy assumptions, or a conditional theorem presented as unconditional. Inspect inherited section variables and instances as well as visible theorem arguments.
+
+Record which inputs each exact answer, witness, bound, or threshold may depend on according to the mathematical source. Check the elaborated definition and its applications or the binder that introduces it. If an exact answer appears incorrectly constant, find two legal inputs that require incompatible answers. For Erdős #503, the maxima are 6 in dimension 2 and 8 in dimension 3, so one natural number cannot answer both. A uniform bound is valid when its quantified statement matches the source. [Erdős #503 audit](https://github.com/google-deepmind/formal-conjectures/issues/8013) · [Merged parameter fix](https://github.com/google-deepmind/formal-conjectures/pull/7946)
+
+## Quantitative bounds and improvement questions
+
+Apply this check when the statement uses numerical bounds or optimization constants. Identify the exact established bound and whether the cited decimal is exact, truncated, rounded, or only an approximation. Prefer an exact expression or a certified enclosure. For a known upper bound, round outward upward; for a known lower bound, outward downward. Check strictness separately: changing `<` to `≤` or conversely changes the claim.
+
+For an open improvement target, a positive resolution should establish a genuinely stronger estimate than the established mathematical bound: move an upper target inward downward, or a lower target inward upward. Computing additional digits of an unchanged bound is not a new mathematical improvement. Record the enclosure or implication that justifies the chosen threshold rather than treating decimal precision as a universal rule.
+
+Distinguish finding the exact value, establishing a conjectured value, and beating a fixed threshold. A fixed target can miss smaller genuine improvements; say what it asks rather than presenting it as equivalent to every improvement. Preserve the sourced question and venue conventions instead of imposing one `answer(...)` format on all three tasks.
 
 ## Check that the statement has content
 
@@ -23,11 +33,13 @@ Construct representative intended examples of abstract assumptions, where feasib
 
 When practical, make a semantic finding reproducible with a small Lean exhibit: a counterexample, incompatibility proof, or concrete calculation exposing a definition mismatch, checked under the target toolchain and relevant imports. State exactly what it demonstrates. A failed tactic or unsuccessful proof search is not a refutation; if no exhibit is available, distinguish other direct evidence from an unresolved concern.
 
+For a custom predicate that changes the claim, choose an intended object whose membership distinguishes the definitions. In the Pierce–Birkhoff case, the semialgebraic ray `x = 0 ∧ y ≥ 0` exposes the old definition's restriction to unions of single polynomial conditions. An unsuccessful proof attempt leaves membership unresolved. [Pierce–Birkhoff definition fix](https://github.com/google-deepmind/formal-conjectures/pull/5480)
+
 Pay attention to Lean's total and typed operations:
 
-- Natural subtraction truncates. A difference over naturals may not mean the integer or real difference in prose.
+- Natural subtraction and division truncate. Casting the result afterward preserves that truncation; it does not recover the intended integer or real operation. Inspect operand types and cast placement in formulas translated from prose.
 - Division and real logarithm or square root have total definitions. Inspect actual library conventions and the domain hypotheses needed for the advertised identities.
-- Suprema, infima, extrema, and limits need the correct ambient type and existence or boundedness assumptions. A real-valued convention may be unsuitable for an invariant that can be infinite.
+- Suprema, infima, extrema, and limits need the correct ambient type and existence or boundedness assumptions. Inspect the library's behavior outside those assumptions: a real-valued `liminf`, for example, may use a default value where the intended extended-real quantity is infinite. Check the exact definition under the pinned toolchain.
 - Finite sets can be empty; structures and typeclass hypotheses can be uninhabited or incompatible. Check intended examples before treating a universal result as substantive.
 - Infinite representations are not necessarily infinitely many distinct objects. Reduced fractions, repeated indices, multiplicity, and image sets matter.
 - An existential object defined by the desired property is not automatically constructed. Trace its existence proof and any assumptions it uses.

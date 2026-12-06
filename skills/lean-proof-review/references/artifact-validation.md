@@ -22,11 +22,13 @@ Source scans for proof holes, custom axioms, `native_decide`, unsafe or external
 
 For proofs requiring stronger assurance, use fresh-environment checking and the maintained comparator with its documented isolation. Code executed during elaboration or build is part of the threat model. A new working directory alone is not a sandbox; do not expose a supposedly frozen challenge to writes from untrusted build steps. Follow the chosen tool's supported isolation mechanisms instead of claiming equivalent protection from an improvised setup.
 
+For the repeatable setup and run sequence, read [Proof validation sandbox](proof-validation-sandbox.md). It covers trusted inputs, isolated execution, protected checking, and optional Docker packaging.
+
 An independent checker such as Nanoda adds implementation diversity. Record shared exporter, parser, and library dependencies. Two releases of Lean are related implementations, not two unrelated foundations. A checker derived from another kernel may share the same defect. No checker count is a proof that all possible soundness bugs are absent.
 
 ## Check the versions and the invocation
 
-Before a substantial release check, review current known soundness issues and fixes for the exact source revisions in use. Historical minimum-version advice goes stale. Confirm ancestry of relevant patches or equivalent fixes, and record binary provenance; a version string alone does not authenticate a binary.
+Before a substantial release check, review current known soundness issues and fixes for the exact source revisions in use. Historical minimum-version advice goes stale. Confirm ancestry of relevant patches or equivalent fixes, and record binary provenance; a version string alone does not authenticate a binary. One September 2026 defect affected both Lean and Nanoda. Check fix coverage for each selected checker. [Lean 4.34.0 release notes](https://lean-lang.org/doc/reference/latest/releases/v4.34.0/)
 
 Where practical, run a known-valid acceptance control and appropriate rejection controls through each actual checking route. For an audit policy excluding admissions and extra axioms, test an imported admitted proof and an extra axiom through the actual audit invocation. Distinguish these policy controls from an ill-typed-proof rejection control for an independent kernel. Require the intended rejection diagnostic; an arbitrary failure or parser crash does not establish that the intended rule rejected the proof. Use maintained fixtures, including relevant Kernel Arena cases, rather than building a new adversarial-testing framework without need.
 
@@ -62,6 +64,10 @@ Prefer structured receipts and extend the project's existing format instead of c
 - Reproducible command, exit status, applicable acceptance and rejection controls, output artifact identities, and retained log digests.
 - Material scope and trust limits, such as reused official dependency caches or absence of a full dependency bootstrap.
 - Producing CI run or other accepted execution provenance when available.
+
+When Comparator is used, start with each advertised endpoint. Map it to an obligation in the pinned challenge and configuration. Record configured definition holes and any evidence needed to establish the intended meaning of the supplied bodies. An empty or unrelated obligation set leaves the endpoint uncovered. A definition-only configuration can cover a claim carried by the hole's checked type. A claim about the supplied body itself needs evidence for that claim.
+
+Record the outcome of statement comparison, axiom checks, and replay with each required checker. If the pinned version reports only an overall result, cite the command, configuration, log, and documented guarantee that supports the outcome. Keep pending, refused, or otherwise unconfirmed stages visible. [Lake Comparator documentation](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/)
 
 A receipt records an executed check; it does not replace the check or authenticate itself. Keep immutable receipts per step and relevant input/checking identity. An optional current-result index should reference those records without overwriting history. Write a successful receipt only after acceptance criteria and required evidence retention complete. Automated pipelines should use atomic completion so interrupted writes cannot appear successful. Missing required reports or logs leave the auditable step incomplete even if Lean succeeded. Distinguish failed and interrupted attempts from successful results.
 

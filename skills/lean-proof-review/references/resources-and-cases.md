@@ -2,15 +2,16 @@
 
 Curated 2026-10-08 from a primary-source research review. These summaries preserve the evidence classification as of that date. Refresh live documentation, case status, tool compatibility, licenses, and known issues before relying on them in a new project. Do not infer an error rate or a catalogue of journal retractions from this selection.
 
-Additional audit and metadata resource links checked 2026-10-09; dated case classifications are unchanged.
+Additional audit and metadata resource links were checked on 2026-10-09. The tooling guidance and the ElementaryPositivity and Navier–Stokes cases were updated on 2026-11-22.
 
 ## Maintained resources to consult first
 
 | Resource | Use and limit |
 | --- | --- |
 | [Lean: Validating Proofs](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) | Official account of axiom inspection, checking, and stronger validation workflows. Follow documentation for the actual Lean version. |
+| [Lake Comparator](https://lean-lang.org/doc/reference/latest/Build-Tools-and-Distribution/Lake/) · [Lean 4.35 release](https://lean-lang.org/doc/reference/latest/releases/v4.35.0/) | For compatible new runs, use built-in `lake comparator` (Lean 4.35 onward) and the sandbox documented for the selected version. Review the trusted challenge independently. |
+| [Standalone Comparator](https://github.com/leanprover/comparator) | For historical or incompatible toolchains, use the pinned version's configuration and isolation instructions. |
 | [Did you prove it?](https://leanprover-community.github.io/did_you_prove_it.html) | Community baseline for target inclusion, assumptions, and semantic inspection. A checklist is not an automatic correctness certificate. |
-| [Lean comparator](https://github.com/leanprover/comparator) | Compare a solution with a trusted challenge, including relevant definitions. Read current configuration and build-isolation requirements; the challenge still needs mathematical review. Prefer this to a new source-string comparator. |
 | [Nanoda](https://github.com/ammkrn/nanoda_lib) | Independent checker implementation. Pin the chosen revision, inspect known fixes, and retain exporter/artifact provenance. It can have its own bugs. |
 | [Lean Kernel Arena](https://arena.lean-lang.org/) | Checkers and valid/invalid boundary cases. Reuse relevant controls; a current leaderboard does not certify a different binary or all proofs. |
 | [ATP Checkers](https://github.com/Shashi456/atp-checkers) | Counterexample and specification-defect triage. Findings vary in strength. Check toolchain compatibility in isolation instead of downgrading the proof project. |
@@ -64,11 +65,15 @@ Review implication: separate derivations about a definition from the claim that 
 
 ### October 6, 2026: Navier–Stokes manuscript correspondence
 
-**Classification: concrete local discrepancy; no final-theorem disproof established.** A critique highlighted a derivative allowance of m+4 in a manuscript estimate versus m+5 in the cited Lean bound. The research checked that pair. The critique explicitly did not determine the original proof's correctness. A local discrepancy's effect on the endpoint requires further mathematical analysis.
+**Classification: local correspondence discrepancies.** The manuscript's Lemma 8.6 (equation 8.19) claims a bound using `m+4` input derivatives, while the cited Lean bound uses `m+5`. For the pressure-flux estimate in equation 10.19, Lean's `exists_uniform_actual_pressure_flux_bound` adds a gradient term. The audit traces that term to a different proof route through Sobolev embedding. It leaves the effect on the final theorem open. [Bastounis, Circelli, and Hansen, §3](https://arxiv.org/html/2610.08144v1#S3) · [Original manuscript](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf) · [Pinned derivative bound](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/SmoothFamilyTorusInverse.lean#L1059-L1080) · [Pinned pressure-flux bound](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/PressureFlux.lean#L576)
 
-Sources: [Bastounis, Circelli, and Hansen](https://arxiv.org/html/2610.08144v1), [original manuscript, Lemma 8.6 / equation 8.19](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf), [pinned Lean source](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/SmoothFamilyTorusInverse.lean#L1059-L1080).
+Review implication: trace each changed estimate to its downstream use and report what is established about its effect.
 
-Review implication: map intermediate estimates and their dependencies, not only the headline statement. Refresh the discussion before repeating its current status.
+### October 28, 2026: ElementaryPositivity Comparator coverage
+
+**Classification: checked type and a separate, inconclusive body check.** At `fd4aeeb2`, the sole configured definition hole carried the claim in its type, and the audit reports that both kernels accepted. The auditor's stricter rerun removed that hole and had no named theorem, so it supplied no evidence about the body. At `7ef5c0cc`, the configuration explicitly names `OAI.elementaryPositivityExpansion`, and the audit reports acceptance. [Release audit and correction](https://carlostoledo.co/reports/openai-math.html)
+
+Review implication: identify the obligation carrying each claim before interpreting a successful run.
 
 ## Research on specification quality
 
