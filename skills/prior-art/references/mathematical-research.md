@@ -28,6 +28,7 @@ material and sources appropriate to the target, then follow promising leads.
 | Purpose | Sources and use |
 |---|---|
 | Existing Lean declarations | Current project and pinned dependencies; [mathlib source](https://github.com/leanprover-community/mathlib4) and [documentation](https://leanprover-community.github.io/mathlib4_docs/); [Loogle](https://loogle.lean-lang.org/) for names and expression patterns; [LeanSearch](https://leansearch.net/) for natural-language queries. Confirm hits against the target revision. |
+| Lean proofs and techniques across repositories | Use [GigaLean](https://gigalean.org/llms.txt) for read-only discovery when the project and pinned libraries leave a reuse question open. |
 | Libraries and ongoing formalizations | [Reservoir](https://reservoir.lean-lang.org/), GitHub code/issues/PRs, [Lean projects and intentions](https://leanprover-community.github.io/lean_projects.html), project blueprints, and [public Lean Zulip archives](https://leanprover-community.github.io/archive/). A listing, intention, or blueprint is a discovery lead; inspect the actual proof source and progress. |
 | Conjecture statements and status | [FormalConjectures](https://github.com/google-deepmind/formal-conjectures), its cited sources, and linked external proofs. Check current status and later solutions; a catalogue entry can contain only a statement or retain a placeholder beside an external proof link. |
 | Open problems and recent proof attempts | Search [Left to Solve](https://lefttosolve.com/) by problem name or catalogue ID. Check the exact variant, the original statement, and any linked proof or PR before relying on the registry's status. |
@@ -39,6 +40,22 @@ Use the project's documented local search tools when available. Search
 declarations for the pinned Lean version, proof bodies, and relevant project
 notes. Keep private queries offline and confirm useful hits in source. Use
 ordinary repository search when a project-specific tool or index is unavailable.
+
+For GigaLean, use HTTP GET `/api/v1/search` for public concepts and module
+names. Use `/api/v1/typesearch` for declaration names or type patterns. For
+example, [look up `aperyBinomSq_step_modEq`](https://api.gigalean.org/api/v1/typesearch?q=aperyBinomSq_step_modEq&include_upstream=false&limit=5)
+with upstream Mathlib search disabled. Send only public names or sanitized
+patterns. Keep unpublished statements, private code, and internal identifiers
+in local tools.
+
+Follow a hit to the statement and proof at the indexed commit. Compare
+hypotheses and check the Lean and Mathlib pins. Use `/api/v1/decls` signatures
+and static placeholder counts to triage. Verifying a theorem or its
+dependencies requires evidence beyond these counts and repository badges.
+For a GigaLean Palomar badge, check the [registry entry](https://palomar-registry.org/)
+for the exact theorem and commit. A miss is limited to the query mode and
+index coverage. Keep using original literature and citation searches when
+they apply.
 
 Use Wolfram MathWorld to find recent references on mathematical results. Open
 a known entry directly or use web search. For example,
@@ -81,9 +98,10 @@ its existing bounds and does not require this additional pass.
   the exact term and one synonym or expression pattern. Check the strongest
   local candidate. If it does not settle reuse, run one focused external
   search. Use MathWorld for recent references or Left to Solve for conjecture
-  status and proof attempts. For other questions, choose a theorem index,
-  Reservoir, GitHub, or literature source. Open primary evidence for the
-  strongest hit.
+  status and proof attempts. GigaLean can be the one external search for Lean
+  proof or technique reuse across repositories. For other questions, choose a
+  theorem index, Reservoir, GitHub, or literature source. Open primary evidence
+  for the strongest hit.
   Stop at a credible direct answer or after one refinement. Return one to
   three leads using the entry skill's inline fit format. Quick mode cannot
   establish originality; say when a novelty question needs default or deep
