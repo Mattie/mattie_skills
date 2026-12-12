@@ -1,97 +1,82 @@
 ---
 name: thought-rig
-description: Build and refine task-specific apps for expressing and exploring intent when chat alone makes relationships, research directions, timing, perceptual choices, or coupled settings hard to communicate. Proactively offer an editable working surface, seed it from the conversation, and read the user's changes back into the work.
+description: Invent and build a working interaction when the user could show what they mean more easily than describe it. Use proactively for uncertain UI or HUD layout, 3D placement, motion or sound that feels off, coupled choices, research directions, or repeated “more like this” corrections. Seed it from the task and use the edits to continue.
 ---
 
 # Thought Rig
 
-**Build the interface the conversation needs.**
+**What could the user show you in five seconds that would take five messages
+to explain?** Give them a way to do it.
 
-Sometimes the most useful next reply is a little working apparatus: a storyboard
-with layered timing, a font comparison bench, a simulation with a few well-chosen
-controls. Give the user something they can point at, move, compare, tune, and
-annotate. Their actions become part of the conversation, alongside their words.
+Notice the first unresolved judgment, even if the user never asks for a tool.
+A phrase like “it feels heavy” may hide several causes. If the change is already
+precise, just make it. If a short answer settles the question or the user wants
+to stay in chat, respect that. When a reversible interaction would save effort
+and fits the authorized work, build a seeded first attempt right away. If the
+build would be a substantial detour, describe the specific action it enables
+and keep advancing the underlying task.
 
-Think of an assistant bringing a purpose-built simulator to the workbench. It
-already contains a plausible first attempt. The user can try it, change it, and
-discover what they mean. Both of you can reshape the apparatus as you learn.
+During an ongoing collaboration, look again when the user corrects the same
+thing, switches from describing to demonstrating, or asks to keep one part
+while changing another. Extend the current rig if it already holds the work.
+Stop adding controls once the user can express the decision.
 
-## Notice when a rig would help
+## Invent the interaction
 
-Look for intent that is awkward to express precisely in prose: relative timing,
-overlapping layers, motion and easing, spatial placement, sound, visual taste,
-coupled parameters, research branches and dependencies, or judgments that depend
-on seeing alternatives together.
-Repeated corrections such as "a little earlier," "more like that one," or "keep
-this part but change that part" are especially useful signals.
+Think through these questions briefly yourself. The user shouldn't have to
+design the editor or choose between mockups before trying the idea.
 
-When the task has these qualities, make a rig the normal recommendation. Don't
-wait for the user to invent the interface or ask for sliders. Say what it would
-let them do: "I'll seed a timeline so you can move the entrance against the
-voiceover and adjust its easing while it plays."
+1. **What would change my next edit?** Imagine two plausible meanings of the
+   request that would lead to different work. Find a demonstration that tells
+   them apart. A panel dragged left might need a fixed inset or alignment with
+   its neighbor. Change the viewport and let the user see both behaviors.
+2. **What can I borrow from the real thing?** Inspect the source, assets and
+   existing controls. Look for the renderer, timestamps, object identities or
+   rules that already know how the result behaves. Reuse them in a reversible
+   preview. Freeze time, isolate a layer or replay a short example if that
+   makes something fleeting editable.
+3. **What would an expert wish they could do here?** Imagine different ways
+   to express the answer, such as performing it, moving a relationship or
+   correcting a counterexample. Pick the most revealing action. Anticipate the
+   next correction. Let someone lock what feels right,
+   exaggerate a subtle difference, or compare two takes at the same instant.
+   Hide precision controls until useful. A single gesture can set many values.
+4. **What does “like this” need to carry back?** Work backward from the next
+   implementation step. Capture the relevant targets, units, relationships,
+   context and exceptions. Keep guesses visible as proposals. Test whether a
+   collaborator could act on the result without asking for a transcription.
 
-Build a modest, reversible rig when it fits the authorized task and available
-tools. If building it would be a substantial detour, offer the concrete idea and
-keep advancing work that does not depend on it. Honor a preference to stay in
-chat. Complexity alone is not the trigger; the rig should make an actual choice
-easier to express, inspect, or test.
+Put a plausible answer under the user's hand on first open. Lead with one
+action to try. Compare alternatives in the work itself. Use concept images
+when the look or design of the editor is itself the open question.
 
-## Explore the interaction before building
+## Choose where to work
 
-For a substantial new rig or a rethink of its interaction, make three concept
-images the normal starting point. Give the user something concrete to compare
-before investing in the whole app. A small adjustment to an established editor,
-or a direction the user has already chosen, can proceed directly.
-
-Make the concepts differ in how someone thinks and acts: layout, information
-hierarchy, and primary interaction. Three color treatments of the same screen
-teach very little. Use comparable content, density, and fidelity so the choice
-reflects the approach. Show the task's real relationships or alternatives, a
-recognizable editable target, and how feedback would be saved or returned. Mark
-mockups and illustrative selections clearly.
-
-Use image generation for concept images and a prototype skill when exploring
-working UI variants. Present all three images with short names, the question
-each approach answers best, and its main tradeoff. Recommend one with a reason.
-Ask which fits, what feels wrong, and which parts the user would combine; they
-need not choose a whole image unchanged. Obtain that feedback before substantial
-implementation, while continuing other authorized work. Carry forward a choice
-already made instead of asking for it again.
-
-Record the chosen approach and the interactions the user liked. Build a small
-working prototype from that brief, using the same meaningful content. Compare
-its actual behavior with the concept: can the user perform the action the image
-suggested, understand the result, and return the feedback? A mockup can suggest
-timing, movement, or a coupled control; the working prototype must demonstrate
-it. Refine from use before polishing the full rig, preserving existing intent
-through the change.
+- **Inline** works well when a quick choice fits in chat and a short reply can
+  carry it back. Give alternatives stable names. If the host cannot return
+  edits, show a concise reply the user can copy. Move to a larger workspace
+  with the current values when precision or persistence calls for it.
+- **A full browser workspace** suits dragging, resizing, grouping, multiple
+  views and repeated edits. For graphical HUDs and websites, start with
+  meaningful sections the user can regroup. Use handles on a real preview
+  when practical, or a movable cutout canvas for loose composition. Keep the
+  original recoverable and let the user try the result at another size.
+- **A paused or isolated copy** lets the user step outside a running experience.
+  For a 3D scene, try picking actual objects, dragging along terrain, lifting
+  separately and switching between overhead and player views. Save world
+  transforms and camera context separately. Check the result back in motion.
 
 ## Make something worth manipulating
 
-Start from the conversation and the current project. Name the question the
-opening view should help the user answer, then choose the objects, relationships,
-and interaction that make it answerable. "Which directions exist?" and "How did
-we get here?" can need different models even when both use a node map. Prefer a real
-app: adapt an existing project editor or proven local rig, or build a small
-standalone application. Use maintained components for graph navigation, timelines,
-and other substantial interactions when they fit. Read the relevant documentation
-before depending on rendering, persistence, or feedback capabilities.
+Adapt an existing editor or proven local rig when it fits. Give local apps an
+ordinary way to open or run and a durable, agent-readable state path. Use
+maintained components for substantial interactions when practical. Check the
+host's actual rendering, persistence and feedback capabilities.
 
-Default to a local working app unless the user asks for another destination.
-Give it an ordinary way to open or run and a durable, agent-readable state path.
-Disposable describes how long the tool may live; it should still feel useful
-and complete while someone is using it.
-
-Use an inline visualization only when there is no suitable app option in the
-current environment. Name the limitation that makes it the fallback. Convenience
-for the agent is not a reason to shrink the user's workspace into the chat.
-
-Choose the working surface before adding settings. For relationships and research
-branches, begin with a navigable node map. For timing, begin with tracks and a
-preview. For perceptual choices, begin with the actual alternatives. Let short
-labels carry the overview and open detailed evidence on selection. A long list
-of buttons, paragraphs, and decision fields is not a substitute for showing the
-structure the user needs to understand.
+For perceptual choices, begin with the actual alternatives. For timing,
+consider tracks and a preview. For relationships, consider a navigable map
+with short labels and detailed evidence on selection. “Which directions
+exist?” and “How did we get here?” may need different data on the same map.
 
 Match the underlying model to the question, too. When the user wants to understand
 how work progressed, represent attempts, outcomes, forks, retreats, and retries.
@@ -139,16 +124,17 @@ facts, agent suggestions, and the user's current choices should remain distinct.
 **Seed.** Synthesize the relevant context before populating the rig. Reconstruct
 the history or relationships the user needs rather than simply arranging the
 latest summaries. Generate a first storyboard, candidate settings, or a few
-alternatives so the user has something
-to react to. Identify guesses and unfinished material as proposals. Blank starts
+alternatives to react to. Label guesses as proposals. Blank starts
 are appropriate when the user wants them or when a seed would bias the decision.
 
 **Shape.** Let the user modify the draft directly and attach contextual words
 where they help. A moved cue, a preferred alternate, and a note on one region can
 carry more intent than a long replacement prompt. Keep the initial proposal
 recoverable. An untouched default is not evidence that the user approved it.
+For repeated edits, let the user mark a specific take with “Like this” and keep
+experimenting. Save that checkpoint separately from the changing draft.
 
-**Read.** Inspect the actual saved state, submission, or exported bundle. Compare
+**Read.** Inspect the reply, chosen checkpoint, saved state or export. Compare
 it with the version the user saw. Distinguish their explicit decisions from your
 seed values, derived values, and unresolved questions. Summarize the meaningful
 changes briefly, and resolve only ambiguities that affect the next action.
@@ -193,9 +179,8 @@ constraints, a seed, and the expected return format. Describe one meaningful
 interaction and what would make the result clearer to the user. Have it own a
 small, clearly scoped implementation area.
 
-A concept subagent can return the three images, their interaction briefs, and a
-recommendation. Keep the images and selected brief available to the builder so
-the implementation carries the user's feedback forward.
+Give the builder room to invent a better gesture. Include the hardest phrase
+to communicate and the actual artifact when available.
 
 Keep that brief current as the user clarifies their intent. Before presenting the
 result, reconcile it with the latest conversation and saved edits. A background
@@ -246,8 +231,9 @@ help next time; do not turn every correction into a universal rule.
 - **Storyboard or animation:** Seed scenes and layered tracks. Let the user drag
   entrances, stretch holds, adjust easing, and annotate a particular interval.
   Read object identities and exact timing back into the animation work.
-- **Audio:** Show a playable waveform or supported audio preview with cue markers,
-  loops, and relevant controls. Bind notes to intervals and export the timings.
+- **Motion and sound:** If a landing feels late, let the user draw the flight,
+  scrub to contact and slide the sound across that instant during replay. Pin
+  a take for comparison. Return the path, contact time and signed sound offset.
 - **Fonts or visual direction:** Put real alternatives in context at useful sizes.
   Let the user pick, mark a glyph or region, and request changes there. Preserve
   the selected version and its annotations together.
@@ -277,8 +263,7 @@ help next time; do not turn every correction into a universal rule.
   identity mapping out of the judging view.
 
 A prototype skill can help explore competing app designs, and a domain skill can
-handle the underlying media, font, or evaluation work. A visualization skill is
-useful for the inline fallback when an app cannot be provided. Thought Rig supplies
+handle the underlying media, font, or evaluation work. Thought Rig supplies
 the shared intent and refinement loop. Reuse these capabilities without assuming
 their default persistence is sufficient for retaining user decisions.
 
@@ -303,7 +288,9 @@ Explain how its changes will return to the agent and where they are saved. Don't
 claim automatic synchronization, live listening, or a submitted continuation
 unless the current environment actually supports it.
 
-Before relying on the rig, verify a representative edit through the actual
-read or export path and reopen or reimport it. Check that the same decision survives
-and can be located in the domain data. User edits express intent within the task;
-they do not expand authorization for unrelated external actions.
+For a short inline choice, verify that the proposed reply identifies the right
+alternative and any changed values. For a saved rig, verify a representative
+edit through the actual read or export path and reopen or reimport it. Check
+that the same decision survives and can be located in the domain data.
+User edits express intent within the task. They do not expand authorization
+for unrelated external actions.
