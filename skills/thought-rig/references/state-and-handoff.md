@@ -19,9 +19,10 @@ Choose a return path the current environment actually supports:
 - A standalone browser tool can export a bundle for the agent to read and import
   an updated bundle. If it needs user attachment or an explicit submission to
   return edits, make that step clear.
-- An inline fallback with documented submission and state access can use that
-  mechanism when a suitable app is unavailable. Verify what is delivered;
-  displayed controls alone do not establish that edits reach the agent.
+- An inline interaction can return a short reply such as “B, tail 180 ms”.
+  Make the reply reflect the actual edits. If the host supports submission,
+  verify what reaches the agent. When a short reply would lose important
+  detail, provide an export or carry the edits into a persistent workspace.
 
 An explicit export is a good return path. Don't simulate automatic feedback when
 the host cannot deliver it. Local storage can aid recovery on the same device,
@@ -87,6 +88,13 @@ work establishes it. State whether the agent must read a saved file, receive an
 export, or use a supported submission before continuing.
 
 ## Regenerate without losing decisions
+
+When the user can keep exploring after choosing a take, preserve the chosen
+state with its source version, changed targets and relevant view or time.
+Read that checkpoint when the user refers to it. Check for a changed source
+or newer edits to the same targets before applying. If they conflict, keep both
+versions visible. Preserve unrelated later edits. Verify the result in context,
+for example by replaying the cue or resizing the implemented page.
 
 Read the latest state before modifying it. Base agent changes on the revision
 actually inspected, and make them recoverable. If the user has edited meanwhile,

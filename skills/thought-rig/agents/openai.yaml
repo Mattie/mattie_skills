@@ -1,7 +1,7 @@
 interface:
   display_name: "Thought Rig"
-  short_description: "Build interactive tools for expressing and refining intent"
-  default_prompt: "Use $thought-rig to build and seed an interactive tool that helps me express, test, and refine what I want, then read my edits back into our work."
+  short_description: "Show what you mean by moving, tuning or comparing"
+  default_prompt: "Use $thought-rig to invent a way for me to show you what I mean, give me a working first attempt, and use my edits to continue."
 
 policy:
   allow_implicit_invocation: true

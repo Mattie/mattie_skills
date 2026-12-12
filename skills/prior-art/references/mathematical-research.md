@@ -28,6 +28,7 @@ material and sources appropriate to the target, then follow promising leads.
 | Purpose | Sources and use |
 |---|---|
 | Existing Lean declarations | Current project and pinned dependencies; [mathlib source](https://github.com/leanprover-community/mathlib4) and [documentation](https://leanprover-community.github.io/mathlib4_docs/); [Loogle](https://loogle.lean-lang.org/) for names and expression patterns; [LeanSearch](https://leansearch.net/) for natural-language queries. Confirm hits against the target revision. |
+| Lean proofs and techniques across repositories | Use [GigaLean](https://gigalean.org/llms.txt) for read-only discovery when the project and pinned libraries leave a reuse question open. |
 | Libraries and ongoing formalizations | [Reservoir](https://reservoir.lean-lang.org/), GitHub code/issues/PRs, [Lean projects and intentions](https://leanprover-community.github.io/lean_projects.html), project blueprints, and [public Lean Zulip archives](https://leanprover-community.github.io/archive/). A listing, intention, or blueprint is a discovery lead; inspect the actual proof source and progress. |
 | Registered Lean results | [Palomar](https://palomar-registry.org/) records machine-checked results and links to versioned statements and pinned proof sources. |
 | Completed Lean formalizations | [Lean Pool](https://github.com/LeanPool/lean-pool) maintains formalization projects. Use its [Octo semantic search](https://octo.axiomatic-ai.com/) to find declarations, then inspect the linked source. |
@@ -41,6 +42,22 @@ Use the project's documented local search tools when available. Search
 declarations for the pinned Lean version, proof bodies, and relevant project
 notes. Keep private queries offline and confirm useful hits in source. Use
 ordinary repository search when a project-specific tool or index is unavailable.
+
+For GigaLean, use HTTP GET `/api/v1/search` for public concepts and module
+names. Use `/api/v1/typesearch` for declaration names or type patterns. For
+example, [look up `aperyBinomSq_step_modEq`](https://api.gigalean.org/api/v1/typesearch?q=aperyBinomSq_step_modEq&include_upstream=false&limit=5)
+with upstream Mathlib search disabled. Send only public names or sanitized
+patterns. Keep unpublished statements, private code, and internal identifiers
+in local tools.
+
+Follow a hit to the statement and proof at the indexed commit. Compare
+hypotheses and check the Lean and Mathlib pins. Use `/api/v1/decls` signatures
+and static placeholder counts to triage. Verifying a theorem or its
+dependencies requires evidence beyond these counts and repository badges.
+For a GigaLean Palomar badge, check the [registry entry](https://palomar-registry.org/)
+for the exact theorem and commit. A miss is limited to the query mode and
+index coverage. Keep using original literature and citation searches when
+they apply.
 
 Use Wolfram MathWorld to find recent references on mathematical results. Open
 a known entry directly or use web search. For example,
@@ -110,8 +127,10 @@ its existing bounds and does not require this additional pass.
   one query each to Palomar and Lean Pool. Keep fallback checks focused on
   the same question. For other questions, run one focused external search:
   use MathWorld for recent references, Left to Solve for conjecture status
-  and proof attempts, or a theorem index, Reservoir, GitHub, or literature
-  source as appropriate. Open primary evidence for the strongest hit.
+  and proof attempts. For cross-repository Lean proof or technique discovery
+  beyond formalization lookup, GigaLean can be the one focused external search.
+  Otherwise, use a theorem index, Reservoir, GitHub, or literature source as
+  appropriate. Open primary evidence for the strongest hit.
   Stop at a credible direct answer or after one refinement. Return one to
   three leads using the entry skill's inline fit format. Quick mode cannot
   establish originality; say when a novelty question needs default or deep
