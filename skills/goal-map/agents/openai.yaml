@@ -1,0 +1,4 @@
+interface:
+  display_name: "Goal Map"
+  short_description: "Track goals, competing approaches, and evidence"
+  default_prompt: "Use $goal-map to map our goal, show what each branch needs, and recommend the next step."
