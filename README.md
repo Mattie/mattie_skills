@@ -19,6 +19,7 @@ A collection of skills and agentic persona/role packages designed/reimagined by 
 | [`ask-socrates`](skills/ask-socrates/) | Turn an article, situation, decision, or problem into one frame and three questions chosen from Socratic and Platonic thought tools. | `Socratic lens`, `think like Socrates`, `three questions` |
 | [`check-project-name`](skills/check-project-name/) | Evaluate developer project names for collisions, discoverability, and likely confusion. | `is this name taken?`, `check project name`, `name collision` |
 | [`goal-check`](skills/goal-check/) | Summarize the thread's longer-term goal, recent work, and the human input needed next. | `goal check`, `context reset`, `quick orientation` |
+| [`goal-map`](skills/goal-map/) | Track required goals, alternative approaches, owners, and evidence in a local map that agents can share and resume. | `goal_map`, `goal map`, `branch handoff` |
 | [`lean-proof-review`](skills/lean-proof-review/) | Review Lean proofs for faithful statements, trustworthy checking, and correspondence with manuscript claims. | `Lean proof audit`, `statement fidelity`, `formal proof review` |
 | [`living-feature`](skills/living-feature/) | Become a feature or lasting fix, carry its purpose through delivery, and help it live well with its neighbors. | `become this feature`, `own this fix`, `continuing feature care` |
 | [`parallax-image`](skills/parallax-image/) | Turn still images into cached depth parallax with repaired backgrounds and an interactive verifier. | `image depth`, `photo parallax`, `moving artwork` |
